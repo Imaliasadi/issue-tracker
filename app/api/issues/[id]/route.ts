@@ -1,0 +1,33 @@
+import { IssueSchema } from "@/app/validationSchema";
+import prisma from "@/app/lib/prisma";
+import { NextRequest, NextResponse } from "next/server";
+import z from "zod";
+
+export async function PATCH(
+  request: NextRequest,
+  { params }: { params: Promise<{ id: string }> },
+) {
+  const body = await request.json();
+  const validation = IssueSchema.safeParse(body);
+  if (!validation.success)
+    return NextResponse.json(z.treeifyError(validation.error), { status: 400 });
+
+  const { id } = await params;
+  const issueId = Number(id);
+  if (!Number.isInteger(issueId))
+    return NextResponse.json({ error: "Invalid issue id" }, { status: 400 });
+
+  const issue = await prisma.issue.findUnique({
+    where: { id: issueId },
+  });
+  if (!issue) return NextResponse.json({ error: "Invalid request" }, { status: 404 });
+
+  const updatedIssue = await prisma.issue.update({
+    where: { id: issue.id },
+    data: {
+      title: validation.data.title,
+      description: validation.data.description,
+    },
+  });
+  return NextResponse.json(updatedIssue);
+}
