@@ -36,7 +36,8 @@ function IssueForm({ issue }: { issue?: Issue }) {
   const onSubmit = handleSubmit(async (data) => {
     try {
       setSubmiting(true);
-      await axios.post("/api/issues", data);
+      if (issue) await axios.patch("/api/issues/" + issue.id, data);
+      else await axios.post("/api/issues", data);
       router.push("/issues");
     } catch (error: unknown) {
       setSubmiting(false);
@@ -67,7 +68,7 @@ function IssueForm({ issue }: { issue?: Issue }) {
         />
         <ErrorMessage>{errors.description?.message}</ErrorMessage>
         <Button disabled={submiting} type="submit">
-          Submit new Issue {submiting && <Spinner />}
+          {issue ? "Update issue" : "Submit new issue"} {submiting && <Spinner />}
         </Button>
       </form>
     </div>
