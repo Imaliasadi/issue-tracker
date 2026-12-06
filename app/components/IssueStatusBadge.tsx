@@ -2,11 +2,16 @@ import React from "react";
 import { Status } from "../generated/prisma/enums";
 import { Badge } from "@radix-ui/themes";
 
-const statusMap: Record<Status, { label: string; color: "red" | "green" | "violet" }> = {
+export const statusMap: Record<Status, { label: string; color: "red" | "green" | "violet" }> = {
   OPEN: { label: "Open", color: "red" },
   IN_PROGRESS: { label: "In progress", color: "violet" },
   CLOSED: { label: "Closed", color: "green" },
 };
+
+export const statuses = Object.entries(statusMap) as [
+  Status,
+  { label: string; color: "red" | "green" | "violet" },
+][];
 
 interface Props {
   status: Status;

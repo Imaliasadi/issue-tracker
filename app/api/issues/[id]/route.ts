@@ -1,4 +1,4 @@
-import { IssueSchema } from "@/app/validationSchema";
+import { patchIssueSchema } from "@/app/validationSchema";
 import prisma from "@/app/lib/prisma";
 import { NextRequest, NextResponse } from "next/server";
 import z from "zod";
@@ -8,9 +8,14 @@ export async function PATCH(
   { params }: { params: Promise<{ id: string }> },
 ) {
   const body = await request.json();
-  const validation = IssueSchema.safeParse(body);
+  const validation = patchIssueSchema.safeParse(body);
   if (!validation.success)
     return NextResponse.json(z.treeifyError(validation.error), { status: 400 });
+
+  const { title, description, status } = validation.data;
+  if (title === undefined && description === undefined && status === undefined) {
+    return NextResponse.json({ error: "No fields to update" }, { status: 400 });
+  }
 
   const { id } = await params;
   const issueId = Number(id);
@@ -25,8 +30,9 @@ export async function PATCH(
   const updatedIssue = await prisma.issue.update({
     where: { id: issue.id },
     data: {
-      title: validation.data.title,
-      description: validation.data.description,
+      title,
+      description,
+      status,
     },
   });
   return NextResponse.json(updatedIssue);
