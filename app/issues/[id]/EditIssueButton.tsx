@@ -4,12 +4,12 @@ import Link from "next/link";
 
 function EditIssueButton({ issueId }: { issueId: number }) {
   return (
-    <div>
-      <Button>
+    <Button asChild className="w-full">
+      <Link href={`/issues/${issueId}/edit`}>
         <Pencil2Icon />
-        <Link href={`/issues/${issueId}/edit`}>Edit Issue</Link>
-      </Button>
-    </div>
+        Edit Issue
+      </Link>
+    </Button>
   );
 }
 

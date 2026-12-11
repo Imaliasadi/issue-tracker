@@ -1,5 +1,5 @@
 import "@radix-ui/themes/styles.css";
-import { Theme } from "@radix-ui/themes";
+import { Container, Theme } from "@radix-ui/themes";
 import type { Metadata } from "next";
 import "./theme-config.css";
 import "./globals.css";
@@ -23,7 +23,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className={inter.variable}>
         <Theme accentColor="violet" appearance="light">
           <NavBar />
-          <main className="p-5">{children}</main>
+          <Container>
+            <main className="p-5">{children}</main>
+          </Container>
         </Theme>
       </body>
     </html>

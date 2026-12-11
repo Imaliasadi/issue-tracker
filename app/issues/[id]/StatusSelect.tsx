@@ -3,7 +3,7 @@
 import { statuses, statusMap } from "@/app/components/IssueStatusBadge";
 import Spinner from "@/app/components/Spinner";
 import { Status } from "@/app/generated/prisma/enums";
-import { Callout, Flex, Select } from "@radix-ui/themes";
+import { Callout, Flex, Select, Text } from "@radix-ui/themes";
 import axios from "axios";
 import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
@@ -44,10 +44,20 @@ function StatusSelect({ issueId, currentStatus }: Props) {
   };
 
   return (
-    <>
+    <Flex direction="column" gap="2">
+      <Text
+        as="label"
+        size="2"
+        weight="medium"
+        color="gray"
+        htmlFor="issue-status-select"
+      >
+        Change issue status:
+      </Text>
       <Flex align="center" gap="2">
         <Select.Root value={status} onValueChange={handleStatusChange} disabled={isBusy}>
           <Select.Trigger
+            id="issue-status-select"
             placeholder="Status..."
             variant="soft"
             color={statusMap[status].color}
@@ -56,15 +66,18 @@ function StatusSelect({ issueId, currentStatus }: Props) {
             }`}
           />
           <Select.Content>
-            {statuses.map(([value, { label }]) => (
-              <Select.Item
-                key={value}
-                value={value}
-                className="transition-colors duration-150"
-              >
-                {label}
-              </Select.Item>
-            ))}
+            <Select.Group>
+              <Select.Label>Change issue status</Select.Label>
+              {statuses.map(([value, { label }]) => (
+                <Select.Item
+                  key={value}
+                  value={value}
+                  className="transition-colors duration-150"
+                >
+                  {label}
+                </Select.Item>
+              ))}
+            </Select.Group>
           </Select.Content>
         </Select.Root>
         <span
@@ -81,7 +94,7 @@ function StatusSelect({ issueId, currentStatus }: Props) {
           <Callout.Text>{error}</Callout.Text>
         </Callout.Root>
       )}
-    </>
+    </Flex>
   );
 }
 
