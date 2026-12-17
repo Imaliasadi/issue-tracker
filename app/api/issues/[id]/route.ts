@@ -2,6 +2,7 @@ import { patchIssueSchema } from "@/app/validationSchema";
 import prisma from "@/app/lib/prisma";
 import { NextRequest, NextResponse } from "next/server";
 import z from "zod";
+import delay from "delay";
 
 export async function PATCH(
   request: NextRequest,
@@ -42,6 +43,7 @@ export async function DELETE(
   request: NextRequest,
   { params }: { params: Promise<{ id: string }> },
 ) {
+  await delay(1000);
   const issue = await prisma.issue.findUnique({
     where: { id: parseInt((await params).id) },
   });
