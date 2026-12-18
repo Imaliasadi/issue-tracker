@@ -5,6 +5,7 @@ import "./theme-config.css";
 import "./globals.css";
 import NavBar from "./NavBar";
 import { Inter } from "next/font/google";
+import AuthProvider from "./auth/Provide";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -21,12 +22,14 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en">
       <body className={inter.variable}>
-        <Theme accentColor="violet" appearance="light">
-          <NavBar />
-          <Container>
-            <main className="p-5">{children}</main>
-          </Container>
-        </Theme>
+        <AuthProvider>
+          <Theme accentColor="violet" appearance="light">
+            <NavBar />
+            <Container>
+              <main className="p-5">{children}</main>
+            </Container>
+          </Theme>
+        </AuthProvider>
       </body>
     </html>
   );
