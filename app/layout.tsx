@@ -26,7 +26,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <Theme accentColor="violet" appearance="light">
             <NavBar />
             <Container>
-              <main className="p-5">{children}</main>
+              <main>{children}</main>
             </Container>
           </Theme>
         </AuthProvider>
