@@ -38,6 +38,14 @@ npm run dev
 
 Prisma CLI settings are in `prisma.config.ts`; the application connects through Prisma's MySQL/MariaDB driver adapter.
 
+## OAuth sign-in
+
+Configure `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET` for Google sign-in, and
+`GITHUB_CLIENT_ID` and `GITHUB_CLIENT_SECRET` for GitHub sign-in. Set the
+GitHub OAuth app's callback URL to
+`http://localhost:3000/api/auth/callback/github` for local development. For
+production, use `https://<your-domain>/api/auth/callback/github`.
+
 ## Learn More
 
 To learn more about Next.js, take a look at the following resources:
