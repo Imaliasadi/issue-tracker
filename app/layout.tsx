@@ -1,6 +1,7 @@
 import "@radix-ui/themes/styles.css";
 import { Container, Theme } from "@radix-ui/themes";
 import type { Metadata } from "next";
+import "react-loading-skeleton/dist/skeleton.css";
 import "./theme-config.css";
 import "./globals.css";
 import NavBar from "./NavBar";

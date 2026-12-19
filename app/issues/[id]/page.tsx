@@ -6,12 +6,15 @@ import EditIssueButton from "./EditIssueButton";
 import IssueDetails from "./IssueDetails";
 import StatusSelect from "./StatusSelect";
 import DeleteIssueButton from "./DeleteIssueButton";
+import { getServerSession } from "next-auth";
+import authOptions from "@/app/auth/authOptions";
 
 interface Props {
   params: Promise<{ id: string }>;
 }
 
 async function page({ params }: Props) {
+  const session = await getServerSession(authOptions);
   const { id } = await params;
   await delay(2000);
 
@@ -27,15 +30,17 @@ async function page({ params }: Props) {
       <Box className="lg:col-span-3">
         <IssueDetails issue={issue} />
       </Box>
-      <Box>
-        <Flex direction="column" gap="4" maxWidth="12rem">
-          <StatusSelect issueId={issue.id} currentStatus={issue.status} />
-          <Flex gap="4" direction="column">
-            <EditIssueButton issueId={issue.id} />
-            <DeleteIssueButton issueId={issue.id} />
+      {session && (
+        <Box>
+          <Flex direction="column" gap="4" maxWidth="12rem">
+            <StatusSelect issueId={issue.id} currentStatus={issue.status} />
+            <Flex gap="4" direction="column">
+              <EditIssueButton issueId={issue.id} />
+              <DeleteIssueButton issueId={issue.id} />
+            </Flex>
           </Flex>
-        </Flex>
-      </Box>
+        </Box>
+      )}
     </Grid>
   );
 }
