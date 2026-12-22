@@ -8,6 +8,7 @@ import NavBar from "./NavBar";
 import { Inter } from "next/font/google";
 import AuthProvider from "./auth/Provide";
 import QueryClientProvider from "./QueryClientProvider";
+import { Toaster } from "react-hot-toast";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -31,6 +32,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               <Container>
                 <main>{children}</main>
               </Container>
+              <Toaster />
             </Theme>
           </AuthProvider>
         </QueryClientProvider>

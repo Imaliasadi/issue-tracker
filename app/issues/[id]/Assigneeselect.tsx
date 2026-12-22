@@ -4,6 +4,7 @@ import { Select } from "@radix-ui/themes";
 import { useQuery } from "@tanstack/react-query";
 import axios from "axios";
 import Skeleton from "react-loading-skeleton";
+import toast from "react-hot-toast";
 
 function Assigneeselect({ issue }: { issue: Issue }) {
   const {
@@ -23,9 +24,13 @@ function Assigneeselect({ issue }: { issue: Issue }) {
   return (
     <Select.Root
       onValueChange={(userId) => {
-        axios.patch("/api/issues/" + issue.id, {
-          assignedToUserId: userId === "unassigned" ? null : userId,
-        });
+        axios
+          .patch("/api/issues/" + issue.id, {
+            assignedToUserId: userId === "unassigned" ? null : userId,
+          })
+          .catch(() => {
+            toast.error("Changes could not be saved.");
+          });
       }}
       defaultValue={issue.assignedToUserId || "unassigned"}
     >
