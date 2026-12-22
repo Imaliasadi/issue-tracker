@@ -17,8 +17,13 @@ export async function PATCH(
   if (!validation.success)
     return NextResponse.json(z.treeifyError(validation.error), { status: 400 });
 
-  const { title, description, status } = validation.data;
-  if (title === undefined && description === undefined && status === undefined) {
+  const { title, description, status, assignedToUserId } = validation.data;
+  if (
+    title === undefined &&
+    description === undefined &&
+    status === undefined &&
+    assignedToUserId === undefined
+  ) {
     return NextResponse.json({ error: "No fields to update" }, { status: 400 });
   }
 
@@ -27,6 +32,10 @@ export async function PATCH(
   if (!Number.isInteger(issueId))
     return NextResponse.json({ error: "Invalid issue id" }, { status: 400 });
 
+  if (assignedToUserId) {
+    const user = await prisma.user.findUnique({ where: { id: assignedToUserId } });
+    if (!user) return NextResponse.json({ error: "Invalid user" }, { status: 400 });
+  }
   const issue = await prisma.issue.findUnique({
     where: { id: issueId },
   });
@@ -38,6 +47,7 @@ export async function PATCH(
       title,
       description,
       status,
+      assignedToUserId,
     },
   });
   return NextResponse.json(updatedIssue);
