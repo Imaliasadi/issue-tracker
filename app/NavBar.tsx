@@ -1,11 +1,10 @@
 "use client";
 import Link from "next/link";
 import { LuBug } from "react-icons/lu";
-import classNames from "classnames";
-import { usePathname } from "next/navigation";
 import { Box, Container, Flex, DropdownMenu, Avatar, Text } from "@radix-ui/themes";
 import { useSession } from "next-auth/react";
 import Skeleton from "react-loading-skeleton";
+import NavLinks from "./NavLinks";
 
 const NavBar = () => {
   return (
@@ -27,30 +26,6 @@ const NavBar = () => {
 
 export default NavBar;
 
-const NavLinks = () => {
-  const currentPath = usePathname();
-  const links = [
-    { label: "Dashboard", href: "/" },
-    { label: "issues", href: "/issues" },
-  ];
-  return (
-    <ul className="flex space-x-6">
-      {links.map((link) => (
-        <li key={link.href}>
-          <Link
-            href={link.href}
-            className={classNames({
-              "nav-link": true,
-              "!text-zinc-900": link.href === currentPath,
-            })}
-          >
-            {link.label}
-          </Link>
-        </li>
-      ))}
-    </ul>
-  );
-};
 const AuthStatus = () => {
   const { status, data: session } = useSession();
   if (status === "loading") return <Skeleton width="3rem" />;
