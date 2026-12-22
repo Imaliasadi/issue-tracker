@@ -34,7 +34,7 @@ async function page({ params }: Props) {
       {session && (
         <Box>
           <Flex direction="column" gap="4" maxWidth="12rem">
-            <Assigneeselect />
+            <Assigneeselect issue={issue} />
             <StatusSelect issueId={issue.id} currentStatus={issue.status} />
             <Flex gap="4" direction="column">
               <EditIssueButton issueId={issue.id} />
