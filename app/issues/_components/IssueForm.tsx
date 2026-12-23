@@ -26,6 +26,7 @@ function IssueForm({ issue }: { issue?: Issue }) {
     register,
     control,
     handleSubmit,
+    reset,
     formState: { errors },
   } = useForm<IssueFormData>({
     resolver: zodResolver(issueFormSchema),
@@ -39,6 +40,8 @@ function IssueForm({ issue }: { issue?: Issue }) {
       setSubmiting(true);
       if (issue) await axios.patch("/api/issues/" + issue.id, data);
       else await axios.post("/api/issues", data);
+      reset();
+      setSubmiting(false);
       router.push("/issues");
       router.refresh();
     } catch (error: unknown) {
