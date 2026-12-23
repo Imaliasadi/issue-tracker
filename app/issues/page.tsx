@@ -4,10 +4,22 @@ import prisma from "../lib/prisma";
 import IssueStatusBadge from "../components/IssueStatusBadge";
 import delay from "delay";
 import NewIssueActions from "./NewIssueActions";
+import { Status } from "../generated/prisma/enums";
 export const instant = false;
 
-const Issues = async () => {
-  const issues = await prisma.issue.findMany();
+interface Props {
+  searchParams: Promise<{ status: Status }>;
+}
+
+const Issues = async ({ searchParams }: Props) => {
+  const statuses = Object.values(Status);
+  const status = statuses.includes((await searchParams).status)
+    ? (await searchParams).status
+    : undefined;
+
+  const issues = await prisma.issue.findMany({
+    where: { status },
+  });
   await delay(2000);
   return (
     <div>
