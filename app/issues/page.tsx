@@ -25,9 +25,13 @@ const Issues = async ({ searchParams }: Props) => {
   const params = await searchParams;
 
   const status = statuses.includes(params.status) ? params.status : undefined;
+  const orderBy = columns.map((column) => column.value).includes(params.orderBy)
+    ? { [params.orderBy]: "asc" }
+    : undefined;
 
   const issues = await prisma.issue.findMany({
     where: { status },
+    orderBy,
   });
   await delay(1000);
   return (
