@@ -11,7 +11,11 @@ import { ArrowUpIcon } from "@radix-ui/react-icons";
 export const instant = false;
 
 interface Props {
-  searchParams: Promise<{ status: Status; orderBy: keyof Issue }>;
+  searchParams: Promise<{
+    status: Status;
+    orderBy?: keyof Issue;
+    direction?: "asc" | "desc";
+  }>;
 }
 
 const Issues = async ({ searchParams }: Props) => {
@@ -25,8 +29,10 @@ const Issues = async ({ searchParams }: Props) => {
   const params = await searchParams;
 
   const status = statuses.includes(params.status) ? params.status : undefined;
-  const orderBy = columns.map((column) => column.value).includes(params.orderBy)
-    ? { [params.orderBy]: "asc" }
+  const activeSortColumn = columns.find((column) => column.value === params.orderBy);
+  const sortDirection = params.direction === "desc" ? "desc" : "asc";
+  const orderBy = activeSortColumn
+    ? { [activeSortColumn.value]: sortDirection }
     : undefined;
 
   const issues = await prisma.issue.findMany({
@@ -47,12 +53,25 @@ const Issues = async ({ searchParams }: Props) => {
                 <Table.ColumnHeaderCell key={column.value}>
                   <NextLink
                     href={{
-                      query: { ...params, orderBy: column.value },
+                      query: {
+                        ...params,
+                        ...(params.orderBy !== column.value
+                          ? { orderBy: column.value, direction: "asc" }
+                          : sortDirection === "asc"
+                            ? { orderBy: column.value, direction: "desc" }
+                            : { orderBy: undefined, direction: undefined }),
+                      },
                     }}
                   >
                     {column.label}
                   </NextLink>
-                  {column.value === params.orderBy && <ArrowUpIcon className="inline" />}
+                  {column.value === activeSortColumn?.value && (
+                    <ArrowUpIcon
+                      className={`inline transition-transform duration-200 ease-in-out ${
+                        sortDirection === "desc" ? "rotate-180" : "rotate-0"
+                      }`}
+                    />
+                  )}
                 </Table.ColumnHeaderCell>
               ))}
             </Table.Row>
