@@ -30,7 +30,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             <Theme accentColor="violet" appearance="light">
               <NavBar />
               <Container>
-                <main>{children}</main>
+                <main className="p-4 lg:p-0">{children}</main>
               </Container>
               <Toaster />
             </Theme>
