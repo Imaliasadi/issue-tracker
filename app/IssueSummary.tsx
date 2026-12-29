@@ -26,7 +26,7 @@ function IssueSummary({ open, inProgress, closed }: Props) {
     },
   ];
   return (
-    <Flex mt="5" gap="4" justify="center">
+    <Flex mt="5" gap="4" justify="between">
       {statuses.map((status) => (
         <Card key={status.label}>
           <Flex direction="column" gap="1">
