@@ -10,6 +10,7 @@ import { Issue } from "../generated/prisma/client";
 import { ArrowUpIcon } from "@radix-ui/react-icons";
 import Pagination from "../components/Pagination";
 import { io } from "next/cache";
+import { Metadata } from "next";
 export const instant = false;
 
 interface Props {
@@ -116,5 +117,8 @@ const Issues = async ({ searchParams }: Props) => {
     </>
   );
 };
-
+export const metadata: Metadata = {
+  title: "Issue Tracker - Issue list",
+  description: "View all project issues",
+};
 export default Issues;
