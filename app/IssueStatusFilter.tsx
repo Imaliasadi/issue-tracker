@@ -1,6 +1,6 @@
 "use client";
 import { Select } from "@radix-ui/themes";
-import { Status } from "../generated/prisma/enums";
+import { Status } from "./generated/prisma/enums";
 import { useRouter, useSearchParams } from "next/navigation";
 
 const statuses: { label: string; value?: Status }[] = [
@@ -16,10 +16,10 @@ function IssueStatusFilter() {
     <Select.Root
       defaultValue={searchParams.get("status") || ""}
       onValueChange={(status) => {
-        const params = new URLSearchParams();
-        if (status) params.append("status", status);
-        if (searchParams.get("orderBy"))
-          params.append("orderBy", searchParams.get("orderBy")!);
+        const params = new URLSearchParams(searchParams.toString());
+        params.delete("page");
+        if (status) params.set("status", status);
+        else params.delete("status");
         const query = params.size ? "?" + params.toString() : "";
         router.push("/issues" + query);
       }}

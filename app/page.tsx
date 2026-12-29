@@ -1,3 +1,21 @@
-export default function Home() {
-  return <div>Yo wrld</div>;
+import IssueSummary from "./IssueSummary";
+import LatestIssues from "./LatestIssues";
+import prisma from "./lib/prisma";
+
+export default async function Home() {
+  const open = await prisma.issue.count({
+    where: { status: "OPEN" },
+  });
+  const inProgress = await prisma.issue.count({
+    where: { status: "IN_PROGRESS" },
+  });
+  const closed = await prisma.issue.count({
+    where: { status: "CLOSED" },
+  });
+  return (
+    <>
+      <LatestIssues />
+      <IssueSummary open={open} inProgress={inProgress} closed={closed} />
+    </>
+  );
 }
