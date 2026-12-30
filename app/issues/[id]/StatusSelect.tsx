@@ -2,7 +2,7 @@
 
 import { statuses, statusMap } from "@/app/components/IssueStatusBadge";
 import Spinner from "@/app/components/Spinner";
-import { Status } from "@/app/generated/prisma/enums";
+import { issue_status as Status } from "@/app/generated/prisma/enums";
 import { Callout, Flex, Select, Text } from "@radix-ui/themes";
 import axios from "axios";
 import { useRouter } from "next/navigation";

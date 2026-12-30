@@ -1,5 +1,5 @@
 import IssueStatusBadge from "@/app/components/IssueStatusBadge";
-import { Issue } from "@/app/generated/prisma/client";
+import type { issue as Issue } from "@/app/generated/prisma/client";
 import { Heading, Flex, Card, Text } from "@radix-ui/themes";
 import React from "react";
 import ReactMarkdown from "react-markdown";

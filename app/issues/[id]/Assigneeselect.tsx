@@ -1,5 +1,5 @@
 "use client";
-import { Issue, User } from "@/app/generated/prisma/client";
+import type { issue as Issue, user as User } from "@/app/generated/prisma/client";
 import { Select } from "@radix-ui/themes";
 import { useQuery } from "@tanstack/react-query";
 import axios from "axios";

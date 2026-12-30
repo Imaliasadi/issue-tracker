@@ -1,5 +1,5 @@
 import React from "react";
-import { Status } from "../generated/prisma/enums";
+import { issue_status as Status } from "../generated/prisma/enums";
 import { Badge } from "@radix-ui/themes";
 
 export const statusMap: Record<Status, { label: string; color: "red" | "green" | "violet" }> = {

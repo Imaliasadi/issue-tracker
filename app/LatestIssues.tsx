@@ -8,7 +8,7 @@ async function LatestIssues() {
     orderBy: { createdAt: "desc" },
     take: 5,
     include: {
-      assignedToUser: true,
+      user: true,
     },
   });
   return (
@@ -26,11 +26,11 @@ async function LatestIssues() {
                     <Link href={`issues/${issue.id}`}>{issue.title}</Link>
                     <IssueStatusBadge status={issue.status} />
                   </Flex>
-                  {issue.assignedToUser && (
+                  {issue.user && (
                     <Avatar
                       size="2"
                       radius="full"
-                      src={issue.assignedToUser.image!}
+                      src={issue.user.image!}
                       fallback="?"
                     />
                   )}

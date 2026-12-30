@@ -1,6 +1,6 @@
 import { Card, Flex, Link, Text } from "@radix-ui/themes";
 
-import { Status } from "./generated/prisma/enums";
+import { issue_status as Status } from "./generated/prisma/enums";
 
 interface Props {
   open: number;

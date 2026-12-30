@@ -1,6 +1,6 @@
 "use client";
 
-import { Button, Callout, Select, TextField } from "@radix-ui/themes";
+import { Button, Callout, TextField } from "@radix-ui/themes";
 import dynamic from "next/dynamic";
 import "easymde/dist/easymde.min.css";
 import { useForm, Controller } from "react-hook-form";
@@ -8,18 +8,17 @@ import axios, { AxiosError } from "axios";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { issueFormSchema } from "@/app/validationSchema";
+import { IssueSchema } from "@/app/validationSchema";
 import z from "zod";
 import ErrorMessage from "@/app/components/ErrorMessage";
 import Spinner from "@/app/components/Spinner";
-import { statuses } from "@/app/components/IssueStatusBadge";
-import { Issue } from "@/app/generated/prisma/client";
+import type { issue as Issue } from "@/app/generated/prisma/client";
 
 const SimpleMde = dynamic(() => import("react-simplemde-editor"), {
   ssr: false,
 });
 
-type IssueFormData = z.infer<typeof issueFormSchema>;
+type IssueFormData = z.infer<typeof IssueSchema>;
 
 function IssueForm({ issue }: { issue?: Issue }) {
   const {
@@ -29,7 +28,7 @@ function IssueForm({ issue }: { issue?: Issue }) {
     reset,
     formState: { errors },
   } = useForm<IssueFormData>({
-    resolver: zodResolver(issueFormSchema),
+    resolver: zodResolver(IssueSchema),
   });
   const router = useRouter();
   const [error, setError] = useState("");
@@ -65,25 +64,6 @@ function IssueForm({ issue }: { issue?: Issue }) {
           {...register("title")}
         />
         <ErrorMessage>{errors.title?.message}</ErrorMessage>
-        {issue && (
-          <Controller
-            name="status"
-            control={control}
-            defaultValue={issue.status}
-            render={({ field }) => (
-              <Select.Root value={field.value} onValueChange={field.onChange}>
-                <Select.Trigger placeholder="Status..." />
-                <Select.Content>
-                  {statuses.map(([value, { label }]) => (
-                    <Select.Item key={value} value={value}>
-                      {label}
-                    </Select.Item>
-                  ))}
-                </Select.Content>
-              </Select.Root>
-            )}
-          />
-        )}
         <Controller
           name="description"
           control={control}

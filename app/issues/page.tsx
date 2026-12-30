@@ -3,10 +3,8 @@ import Link from "../components/Link";
 import NextLink from "next/link";
 import prisma from "../lib/prisma";
 import IssueStatusBadge from "../components/IssueStatusBadge";
-import delay from "delay";
 import NewIssueActions from "./NewIssueActions";
-import { Status } from "../generated/prisma/enums";
-import { Issue } from "../generated/prisma/client";
+import { issue_status as Status } from "../generated/prisma/enums";
 import { ArrowUpIcon } from "@radix-ui/react-icons";
 import Pagination from "../components/Pagination";
 import { io } from "next/cache";
@@ -15,15 +13,15 @@ export const instant = false;
 
 interface Props {
   searchParams: Promise<{
-    status: Status;
-    orderBy?: keyof Issue;
+    status?: Status;
+    orderBy?: "title" | "status" | "createdAt";
     direction?: "asc" | "desc";
     page?: string;
   }>;
 }
 
 const Issues = async ({ searchParams }: Props) => {
-  const columns: { label: string; value: keyof Issue; className?: string }[] = [
+  const columns: { label: string; value: "title" | "status" | "createdAt"; className?: string }[] = [
     { label: "Issue", value: "title" },
     { label: "Status", value: "status", className: "hidden md:table-cell" },
     { label: "Created", value: "createdAt", className: "hidden md:table-cell" },
@@ -36,7 +34,8 @@ const Issues = async ({ searchParams }: Props) => {
     Number.isSafeInteger(requestedPage) && requestedPage > 0 ? requestedPage : 1;
   const pageSize = 10;
 
-  const status = statuses.includes(params.status) ? params.status : undefined;
+  const status =
+    params.status && statuses.includes(params.status) ? params.status : undefined;
   const activeSortColumn = columns.find((column) => column.value === params.orderBy);
   const sortDirection = params.direction === "desc" ? "desc" : "asc";
   const orderBy = activeSortColumn
@@ -52,7 +51,6 @@ const Issues = async ({ searchParams }: Props) => {
   });
 
   const issueCount = await prisma.issue.count({ where: { status } });
-  await delay(1000);
   return (
     <>
       <NewIssueActions />

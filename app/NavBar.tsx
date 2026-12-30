@@ -1,4 +1,5 @@
 "use client";
+import { Suspense } from "react";
 import Link from "next/link";
 import { LuBug } from "react-icons/lu";
 import { Box, Container, Flex, DropdownMenu, Avatar, Text } from "@radix-ui/themes";
@@ -15,7 +16,9 @@ const NavBar = () => {
             <Link href="/">
               <LuBug />
             </Link>
-            <NavLinks />
+            <Suspense fallback={null}>
+              <NavLinks />
+            </Suspense>
           </Flex>
           <AuthStatus />
         </Flex>

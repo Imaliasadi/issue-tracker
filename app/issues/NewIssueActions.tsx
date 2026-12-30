@@ -1,12 +1,14 @@
 import { Button, Flex } from "@radix-ui/themes";
 import Link from "next/link";
-import React from "react";
+import React, { Suspense } from "react";
 import IssueStatusFilter from "../IssueStatusFilter";
 
 function NewIssueActions() {
   return (
     <Flex mb="5" justify="between">
-      <IssueStatusFilter />
+      <Suspense fallback={null}>
+        <IssueStatusFilter />
+      </Suspense>
       <Button>
         <Link href="/issues/new">New Issue</Link>
       </Button>

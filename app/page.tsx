@@ -4,8 +4,12 @@ import IssueSummary from "./IssueSummary";
 import LatestIssues from "./LatestIssues";
 import prisma from "./lib/prisma";
 import { Metadata } from "next";
+import { io } from "next/cache";
+
+export const instant = false;
 
 export default async function Home() {
+  await io();
   const open = await prisma.issue.count({
     where: { status: "OPEN" },
   });
